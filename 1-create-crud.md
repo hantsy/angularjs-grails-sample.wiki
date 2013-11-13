@@ -360,3 +360,5 @@ Try add a new Book and edit and delete it.
 ##Summary
 
 In this example application, Grails was used to produce the backend REST API, it is also simple and stupid work. Currently, I have not added security feature, maybe add it in future.
+
+The code is hosted on [https://github.com/hantsy/angularjs-grails-sample/](https://github.com/hantsy/angularjs-grails-sample/).
