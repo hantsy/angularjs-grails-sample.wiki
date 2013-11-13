@@ -5,11 +5,11 @@ In this example application, I will create a simple application which basic CRUD
 I assume you have installed the latest JDK 7 and groovy SDK 2.1.9. And also installed Spring Groovy/Grails Toolsuite or an Eclipse based IDE plus Groovy/Grails plugin.
 
 
-#Create a Grails project
+##Create a Grails project
 
 Download a copy of Grails distribution from [Grails.org](http://www.grails.org). And extract the files into your local disc.
 
-Add *&lt;grails>/bin* to the system *PATH* variable.
+Add *&lt;grails>/bin* to the system *PATH* enviroment variable.
 
 Create a project using the following command.
 
@@ -61,7 +61,7 @@ Run `grails run-app` again, you should see the successful info in browser.
 
 ##Explore the generated codes
 
-By default, the generated project use H2 as database, and Hibernate3 for the persistence layer. The Hibernate 4 support is included Grails 2.3 and also is ready in the generated codes.
+By default, the generated project use H2 as database, and Hibernate 3 for the persistence layer. The Hibernate 4 support is included Grails 2.3 and also is ready in the generated codes.
 
 In the *BuildConfig.groovy* file.
 
@@ -76,9 +76,9 @@ cache.region.factory_class = 'net.sf.ehcache.hibernate.EhCacheRegionFactory' // 
 //    cache.region.factory_class = 'org.hibernate.cache.ehcache.EhCacheRegionFactory' // Hibernate 4
 </pre>
 
-As you see, if you want to switch to Hibernate4, what is needed to do is only comment the Hibernate 3 facilities, and enable the Hibernate 4 alternatives.
+As you see, if you want to switch to Hibernate 4, what you  need to do is only comment the Hibernate 3 facilities, and enable the Hibernate 4 alternatives.
 
-Import this project as a *Grails project* into your IDE for the next steps.
+Import the generated project as a *Grails project* into your IDE for the next steps.
 
 ## Code the backend REST API
 
@@ -87,6 +87,8 @@ Create a entity *Book*.
 <pre>
 grails create-domain-class Book
 </pre>
+
+You can also create it from Eclipse Wizard step by step.
 
 This command will generate *Book.groovy* and *BookSpec.groovy* test at the same time.
 
@@ -105,7 +107,7 @@ class Book {
 }
 </pre>
 
-*@Resource* is a Grails specific annotation, an entity annotated with it will be exposed as REST resource, the basic CRUD operation is ready for use.
+*@Resource* is a Grails specific annotation. An entity annotated with *@Resource* will be exposed as REST resource, the basic CRUD operations are ready for use.
 
 <table>
 <thead>
@@ -120,7 +122,7 @@ class Book {
 </tbody>
 </table>
 
-Open *BootStrap.groovy* file, add some initial data.
+Open the *BootStrap.groovy* file, add some initial data.
 
 <pre>
 def init = { servletContext ->
@@ -129,15 +131,15 @@ def init = { servletContext ->
 }
 </pre>
 
-Open your browser, navigate to [http://localhost:8080/angularjs-grails-sample/books.json](http://localhost:8080/angularjs-grails-sample/books.json).
+Run the application, open your browser, navigate to [http://localhost:8080/angularjs-grails-sample/books.json](http://localhost:8080/angularjs-grails-sample/books.json).
 
 ![books-json](https://github.com/hantsy/angularjs-grails-sample/wiki/books-json.png)
 
-Grails 2.3 also includes *Controller* based REST resource producing, which is explained in the official document.
+Grails 2.3 also includes *Controller* based REST resource producing and other advanced REST features, which are explained in the official document.
 
 ## Build the frontend AngularJS pages
 
-I reuse the same app structure and some codes from the [AngularJS CakePHP Sample](https://github.com/hantsy/angularjs-cakephp-sample). 
+I reuse the same file structure and some codes from the [AngularJS CakePHP Sample](https://github.com/hantsy/angularjs-cakephp-sample) directly. 
 
 ### Book List
 
