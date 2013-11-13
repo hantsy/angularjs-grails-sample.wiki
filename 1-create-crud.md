@@ -1,6 +1,6 @@
-#Create a Restful application with AngularJS and Grails
+#Create a restful application with AngularJS and Grails
 
-In this example application, I will create a simple application which basic CRUD operations, and I reused some  AngularJS codes of the AngularJS CakePHP Sample.
+In this example application, I will create a simple application which basic CRUD operations, and I reused some  AngularJS codes of the [AngularJS CakePHP Sample](https://github.com/hantsy/angularjs-cakephp-sample).
 
 I assume you have installed the latest JDK 7 and groovy SDK 2.1.9. And also installed Spring Groovy/Grails Toolsuite or an Eclipse based IDE plus Groovy/Grails plugin.
 
@@ -59,9 +59,9 @@ Run `grails run-app` again, you should see the successful info in browser.
 
 ![grails run-app](https://github.com/hantsy/angularjs-grails-sample/wiki/run-app.png)
 
-##Explorer the generated codes
+##Explore the generated codes
 
-By default, the generated project use H2 as database, and Hibernate3 for the persistence layer. The Hibernate 4 support is included Grails 2.3 and also ready in the generated codes.
+By default, the generated project use H2 as database, and Hibernate3 for the persistence layer. The Hibernate 4 support is included Grails 2.3 and also is ready in the generated codes.
 
 In the *BuildConfig.groovy* file.
 
@@ -69,14 +69,14 @@ In the *BuildConfig.groovy* file.
 runtime ":hibernate:3.6.10.3" // or ":hibernate4:4.1.11.2"
 </pre>
 
-And *DataSource.groovy* file.
+And in the *DataSource.groovy* file.
 
 <pre>
 cache.region.factory_class = 'net.sf.ehcache.hibernate.EhCacheRegionFactory' // Hibernate 3
 //    cache.region.factory_class = 'org.hibernate.cache.ehcache.EhCacheRegionFactory' // Hibernate 4
 </pre>
 
-As you see, if you want to switch to Hibernate4, what is needed to do is only comment out the Hibernate 3 facilities, and enable the Hibernate 4 alternatives.
+As you see, if you want to switch to Hibernate4, what is needed to do is only comment the Hibernate 3 facilities, and enable the Hibernate 4 alternatives.
 
 Import this project as a *Grails project* into your IDE for the next steps.
 
@@ -348,7 +348,7 @@ $scope.updateBook = function() {
 });
 </pre>
 
-### Browse the frontend UI.
+### Browse the frontend UI
 
 Open browser, navigate to [http://localhost:8080/angularjs-grails-sample/app/index.html#/books](http://localhost:8080/angularjs-grails-sample/app/index.html#/books).
 
