@@ -1,8 +1,8 @@
 #Authentication and Authorization
 
-Grails provides a series of built-in authentication solutions, such as Form, Basic, Digest etc. And there are several additional plugins which provides CAS, OAuth authentication, please search from the official [Grails.org website](http://www.grails.org).
+Grails provides a series of built-in authentication solutions, such as Form, Basic, Digest etc. And there are several additional plugins which provides CAS, OAuth authentication, please search them from the official [Grails.org website](http://www.grails.org).
 
-For API centered applications, *Basic* is the simplest authentication.
+For API centric applications, *Basic* is the simplest authentication.
 
 ##Configure Basic authentication
 
@@ -27,9 +27,9 @@ All resources matched */api/*** will be protected and require authentication.
 
 Try access the a protected resource, for example, [http://localhost:8080/angularjs-grails-sample/api/books.json](http://localhost:8080/angularjs-grails-sample/api/books.json). There is a browser prompt popup for requiring username and password. 
 
-##Stateless
+##Stateless API
 
-By default, Grails will create session to store the user principle, it is useful for a web application. For a REST API, it is usually designated as stateless.
+By default, Grails will create session to store the client principle, it is useful for a web application. For a REST API, it is usually designated as stateless.
 
 Spring security provides a *stateless* option in *http* element. In Grails, you could have to configure it yourself.
 
@@ -51,7 +51,22 @@ grails.plugin.springsecurity.filterChain.chainMap = [
  ]
 </pre>
 
-In the above, all filters used for Basic authentication is listed one by one.
+In the above, all filters used for */api/* url pattern are listed one by one.
+
+There are some options for the configuration of the filters.
+
+* If the value includes a *JOINED_FILTERS*, it is indicates it will includes all default filters. You can append *-filterName* to exclude the filter from the default filter list. For example, 
+  
+  <pre>
+   JOINED_FILTERS,-basicExceptionTranslationFilter</pre>
+
+  It will include all filters but excludes basicExceptionTranslationFilter.
+ 
+* If the value is *none*, security will skip the url pattern.
+* You can specify the filters one by one. 
+
+*Note: The exclusion can be used only with JOINED_FILTERS option.*
+
 
 I also create a custom `BasicAuthenticationEntryPoint`. 
 
@@ -75,7 +90,7 @@ public class CustomBasicAuthenticationEntryPoint extends
 }
 </pre>
 
-The purpose is simple, it maps the all authentication and authorization exception to 401 status. It simplifies the frontend AngluarJS processing work.
+The purpose is simple, it maps all authentication and authorization exception to 401 status. This will simplify the frontend AngluarJS processing work.
 
 Configure this AuthenticationEntryPoint in *resources.groovy*.
 
