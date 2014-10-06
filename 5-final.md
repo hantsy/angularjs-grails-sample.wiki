@@ -1,6 +1,6 @@
 #The final mile: Upgrade to Grails 2.4.3 and use Spring Security REST plugin
 
-After I wrote down this series of 'Building RESTful application with Grails and AngularJS', I have received some feedback from my blogspot comments and mail. I decide to update this sample to the latest Grails and use the Spring Security REST plugin instead of my customized solution, which is more powerful and flexible.
+After I wrote down this series of *Create a restful application with AngularJS and Grails*, I have received some feedback from my blogspot comments and mail. I decide to update this sample to the latest Grails and use the Spring Security REST plugin instead of my customized solution, which is more powerful and flexible.
 
 ## Upgrade to Grails 2.4.3
 
