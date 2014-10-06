@@ -4,23 +4,23 @@ After I wrote down this series of *Create a restful application with AngularJS a
 
 ## Upgrade to Grails 2.4.3
 
-1. Update the version to 2.4.3, which is the newest when I wrote this. You can modify the value in *application.properties* directly or using `grails` command to do this work.
+1. Update the Grails version to 2.4.3, which is the newest when I wrote this. You can change the value in *application.properties* file directly or using `grails` command to complete the work.
 
     	grails set-grails-version 2.4.3
 
-2. Please read the [Upgrading from Grails 2.3](http://grails.org/doc/2.4.x/guide/upgradingFrom23.html) section of the official reference document to update dependencies. **Note: the `upgrade` command is removed in Grails 2.4, this manual approach is the only way to upgrade to the latest 2.4.x.**
+2. Please read the [Upgrading from Grails 2.3](http://grails.org/doc/2.4.x/guide/upgradingFrom23.html) section of the official reference document to update dependencies manually. **Note: The `upgrade` command was removed in Grails 2.4, currently this manual approach is the only way to upgrade your application to the latest 2.4.x.**
 
-3. Make sure all thing are done well. Run the app via command line.
+3. Make sure all things are done well. Run the application via command line.
 
     	grails run-app
 
-If there is no exception or error info in the console, you have upgraded your application successfully. Congratulations!
+If there is no exception or error info displayed in the console, that means you have upgraded your application successfully. Congratulations!
 
 ## Configure Spring Security REST Plugin
 
-Spring Security REST plugin is an extension of Spring Security plugin which provides some flexible options for REST API protection. 
+**[Spring Security REST plugin](http://alvarosanchez.github.io/grails-spring-security-rest/)** is an extension of Spring Security plugin which allow you create stateless, token-based authentication for your REST API. 
 
-1. Open `BuildConfig.groovy` file, and ddd Spring Security REST Plugin in the `plugins` section.
+1. Open `BuildConfig.groovy` file, and add Spring Security REST Plugin in the `plugins` section.
 
 	<pre>
    	compile ":spring-security-rest:1.4.0", {
