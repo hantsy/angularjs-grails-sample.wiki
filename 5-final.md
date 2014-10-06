@@ -155,11 +155,17 @@ $http.post(apiUrl+'/login', {username: username, password: password})
 
 1. I have committed the codes into my github account. Clone it into your system.
 
-  		git clone https://github.com/hantsy/angularjs-grails-sample
+  	git clone https://github.com/hantsy/angularjs-grails-sample
 
-2. Run the backend application. Go to the `server` folder, and execute `grails run-app` command to start up the Grails application which works as a REST producer.
-3. Run the frontend application. Go to the `client` folder, and run `node scripts\web-server.js` to serve the frontend application.
-4. Open browser and navigate [http://localhost:8000/app](http://localhost:8000/app/index.html).
+2. Run the backend application. Go to the `server` folder, and execute the following command to start up the Grails application which works as a REST producer.
+
+        grails run-app
+
+3. Run the frontend application. Go to the `client` folder, and run the following to serve the frontend application.
+
+       node scripts\web-server.js
+
+4. Open your favorite browser and navigate [http://localhost:8000/app](http://localhost:8000/app/index.html).
 
 
 Enjoy!
