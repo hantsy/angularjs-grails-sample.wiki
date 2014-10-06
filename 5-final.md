@@ -163,7 +163,7 @@ $http.post(apiUrl+'/login', {username: username, password: password})
 
 3. Run the frontend application. Go to the `client` folder, and run the following to serve the frontend application.
 
-       node scripts\web-server.js
+   node scripts\web-server.js
 
 4. Open your favorite browser and navigate [http://localhost:8000/app](http://localhost:8000/app/index.html).
 
