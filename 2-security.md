@@ -1,8 +1,8 @@
-#Secure the backend REST API
+# Secure the backend REST API
 
 In Spring application, Spring Security is usually used to secure the application. Grails has a builtin Spring Security based plugin to integrate Spring Security into Grails applications.
 
-##Install SpringSecurity core plugin
+## Install SpringSecurity core plugin
 
 Open `BuildConfig.groovy` file, add spring-security-core plugin.
 
@@ -45,7 +45,7 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
 	]
 </pre>
 
-##Configure securityConfigType
+## Configure securityConfigType
 
 There are three securityConfigType supported by this spring security plugin.
 
@@ -137,7 +137,7 @@ grails.plugin.springsecurity.interceptUrlMap  = [
 
 The security plugin provides a `LoginController` and `LogoutController` for login and logout actions.
 
-##Run the project
+## Run the project
 
 Open `BootStrap.groovy` file, add some sample user data for test purpose.
 
@@ -164,6 +164,6 @@ grails run-app
 
 Try to access the protected REST API resources, for example, [http://localhost:8080/angluarjs-grails-sample/books.json](http://localhost:8080/angluarjs-grails-sample/books.json). It will redirect to a login page. Login as *test/test123*, it will show the protected resources.
 
-##Sample codes
+## Sample codes
 
 The code is hosted on [https://github.com/hantsy/angularjs-grails-sample/](https://github.com/hantsy/angularjs-grails-sample/).
