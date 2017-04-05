@@ -1,10 +1,10 @@
-#Authentication and Authorization
+# Authentication and Authorization
 
 Grails provides a series of built-in authentication solutions, such as Form, Basic, Digest etc. And there are several additional plugins which provides CAS, OAuth authentication, please search them from the official [Grails.org website](http://www.grails.org).
 
 For API centric applications, *Basic* is the simplest authentication.
 
-##Configure Basic authentication
+## Configure Basic authentication
 
 By default, Form based authentication is enabled, it is easy to configure Basic authentication in Grails application.
 
@@ -27,7 +27,7 @@ All resources matched */api/*** will be protected and require authentication.
 
 Try access the a protected resource, for example, [http://localhost:8080/angularjs-grails-sample/api/books.json](http://localhost:8080/angularjs-grails-sample/api/books.json). There is a browser prompt popup for requiring username and password. 
 
-##Stateless API
+## Stateless API
 
 By default, Grails will create session to store the client principle, it is useful for a web application. For a REST API, it is usually designated as stateless.
 
@@ -116,6 +116,6 @@ basicExceptionTranslationFilter(ExceptionTranslationFilter, ref('customBasicAuth
 }
 </pre>
 
-##Sample codes
+## Sample codes
 
 The code is hosted on [https://github.com/hantsy/angularjs-grails-sample/](https://github.com/hantsy/angularjs-grails-sample/).
